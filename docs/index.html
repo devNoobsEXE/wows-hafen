@@ -109,15 +109,16 @@ th{font-family:var(--head);color:var(--dim)}
 .note{color:var(--dim);font-size:14px}
 .warn{border-left:3px solid var(--gold);padding:6px 10px;background:#f2c96b14;margin:10px 0}
 nav{gap:4px 22px}
-.grp{display:flex;flex-wrap:wrap;align-items:center;border-left:1px solid var(--line);padding-left:10px}
-.grp>span{font:400 12px var(--head);color:var(--gold);margin-right:4px}
+.grp{display:flex;flex-wrap:wrap;align-items:center}
+.grp+.grp{border-left:1px solid var(--line);padding-left:22px}
 .slim .wrap{padding-block:18px}
 .slim h1{font-size:clamp(24px,4vw,34px)}
 @media(max-width:700px){
   header{position:static}
   nav{width:100%;flex-direction:column;gap:0}
-  .grp{border:0;padding:0;flex-wrap:nowrap;justify-content:space-between}
-  .grp>span{width:52px;flex:none;margin:0}
+  .grp{flex-wrap:nowrap;justify-content:space-between}
+  .grp+.grp{border:0;border-top:1px solid var(--line);padding:0}
+  
   .grp a{padding:9px 3px;font-size:13px;flex:1;text-align:center}
   .logo{padding:8px 0 0}
   .tabs.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
@@ -135,8 +136,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--dim);fon
 <body>
 <header><div class="wrap"><a class="logo" href="#hafen">Kapitänshafen</a>
 <nav aria-label="Hauptmenü">
-<div class="grp"><span>Eigenes</span><a href="#hafen">Hafen</a><a href="#meinhafen">Mein Hafen</a><a href="#konto">Spielerinfos</a></div>
-<div class="grp"><span>Guide</span><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a><a href="#quellen">Quellen</a></div></nav></div></header>
+<div class="grp"><a href="#hafen">Hafen</a><a href="#meinhafen">Mein Hafen</a><a href="#konto">Spielerinfos</a></div>
+<div class="grp"><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a><a href="#quellen">Quellen</a></div></nav></div></header>
 <main id="m"><p class="wrap">Hafen wird geladen …</p></main>
 <footer><div class="wrap">Privates Fanprojekt zu World of Warships. Zuletzt überarbeitet am 13.12.2026. Schiffsbilder, Symbole und Namen: Wargaming. <a href="#quellen">Quellen und Stand</a></div></footer>
 <script src="data.js"></script>
