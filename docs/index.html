@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoWS Kapitänshafen</title>
+<meta name="claude:search" content="Deutscher Guide zu World of Warships: Für jedes Schiff zeigt er die empfohlene Reihenfolge der Kapitänsfähigkeiten, die Verbesserungen (Module) und die Spielweise. Man wählt ein Schiff im Hafen, stellt seine Kapitänspunkte ein und sieht, was als Nächstes geskillt wird. Sieht aus wie der Hafen im Spiel.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--sea:#0b1820;--hull:#122531;--panel:#172e3b;--line:#2e4a59;--ink:#e8f1f4;--dim:#9db3bd;--teal:#4fe0c4;--gold:#f2c96b;--red:#c3121a;--head:"Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);margin:0}
+h2{font-size:24px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:34px}
+h3{font-size:18px;margin-top:18px}
+a{color:var(--teal)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#0a151c,#10222d);border-bottom:1px solid var(--line);box-shadow:0 4px 16px #0008}
+header .wrap{display:flex;gap:6px 24px;align-items:center;flex-wrap:wrap}
+.logo{font:700 20px var(--head);color:var(--gold);text-decoration:none;padding:10px 0}
+nav{display:flex;flex-wrap:wrap}
+nav a{font:600 16px var(--head);color:var(--dim);text-decoration:none;text-transform:uppercase;padding:12px 14px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-color:var(--teal);background:linear-gradient(transparent,#4fe0c41f)}
+main{min-height:70vh;padding-bottom:50px}
+.port{position:relative;background:linear-gradient(#22485e 0,#5d8598 58%,#17364a 58.5%,#0b1820 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.port svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.port .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding-block:22px}
+.port .txt{flex:1 1 320px;text-shadow:0 2px 8px #000b}
+.port p{margin:8px 0 0;max-width:55ch}
+.big{width:min(428px,100%);aspect-ratio:214/126;background-repeat:no-repeat;filter:drop-shadow(0 14px 8px #0009);flex:0 1 428px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--hull);border:1px solid var(--line);padding:7px 13px;min-height:40px;font-family:var(--head);font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:linear-gradient(#2b6b6b,#1c4a52);border-color:var(--teal);color:#fff}
+input[type=search]{background:#08131a;border:1px solid var(--line);padding:9px 12px;font-size:16px;width:100%;max-width:420px}
+.ships{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin-top:10px}
+.ship{display:block;background:linear-gradient(#1d3a4a,#0f212c);border:1px solid var(--line);text-decoration:none;color:var(--ink);padding:4px 6px 7px;position:relative}
+.ship:hover{border-color:var(--teal);background:linear-gradient(#2a5266,#142b38)}
+.ship i{display:block;aspect-ratio:214/126;background-repeat:no-repeat}
+.ship span{display:flex;gap:6px;align-items:center;font:600 15px var(--head);white-space:nowrap;overflow:hidden}
+.ship span em{overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.prem,.prem span{color:var(--gold)}
+.tier{font-family:var(--head);font-weight:700;color:var(--dim);min-width:1.6em}
+svg.cls{width:19px;height:13px;flex:none;fill:currentColor}
+.empty{padding:20px;border:1px dashed var(--line);color:var(--dim);grid-column:1/-1}
+/* Schiffsansicht */
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:linear-gradient(#16303e,#10232e);border:1px solid var(--line);padding:14px;position:relative}
+.box.hl::before,.box.hl::after{content:"";position:absolute;width:16px;height:16px;border:3px solid var(--teal)}
+.box.hl::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.box.hl::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.grid{display:grid;gap:clamp(4px,1.6vw,12px)}
+.rowlbl{font:600 13px var(--head);color:var(--dim)}
+.sk{position:relative;aspect-ratio:1;background:#1d2a31;border:1px solid #3a4a52;padding:0;width:100%;max-width:74px;justify-self:center}
+.sk i{display:block;width:100%;height:100%;background-repeat:no-repeat;opacity:.22;filter:grayscale(1)}
+.sk.on{border-color:var(--red);background:#251f24}
+.sk.on i{opacity:1;filter:none}
+.sk b{position:absolute;left:-1px;top:-1px;background:var(--red);color:#fff;font:700 14px/1 var(--head);padding:3px 6px}
+.sk.got{border-color:var(--teal);box-shadow:0 0 12px #4fe0c480,inset 0 0 10px #4fe0c440}
+.sk.got b{background:#127a68}
+.sk.next{animation:pulse 1.3s infinite alternate;border-color:var(--gold)}
+.sk.next b{background:var(--gold);color:#1a1200}
+@keyframes pulse{to{box-shadow:0 0 16px 2px #f2c96bb0}}
+@media(prefers-reduced-motion:reduce){.sk.next{animation:none;box-shadow:0 0 10px #f2c96b}}
+.sk.sel{outline:2px solid #fff}
+.info{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;min-height:92px}
+.info h3{margin:0 0 4px}
+.info p{margin:2px 0}
+.info ul{margin:4px 0;padding-left:18px}
+.pts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pts button{width:44px;height:44px;background:var(--hull);border:1px solid var(--line);font:700 22px var(--head)}
+.pts output{font:700 30px var(--head);min-width:2.4em;text-align:center;color:var(--teal)}
+.bar{display:grid;grid-template-columns:repeat(21,1fr);gap:2px;margin:0 0 12px}
+.bar button{height:22px;border:0;background:#08131a;padding:0}
+.bar button.f{background:var(--teal)}
+ol.path{list-style:none;margin:0;padding:0}
+ol.path li{display:grid;grid-template-columns:30px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line)}
+ol.path li>b{font:700 18px var(--head);text-align:center;color:var(--dim)}
+ol.path i{width:40px;height:40px;background-repeat:no-repeat}
+ol.path strong{font:600 16px var(--head);display:block}
+ol.path small{display:block;color:var(--dim);font-size:13px;line-height:1.35}
+ol.path .cost{font:700 15px var(--head);text-align:right;color:var(--dim)}
+ol.path li.got{background:#4fe0c414}
+ol.path li.got>b{color:var(--teal)}
+ol.path li.next{background:#f2c96b26;outline:1px solid var(--gold)}
+ol.path li.next>b{color:var(--gold)}
+.mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mod{background:#1a2c36;border:1px solid var(--line);padding:6px 4px;text-align:center;font:400 13px var(--head);color:var(--dim)}
+.mod i{display:block;width:100%;max-width:64px;aspect-ratio:1;margin:auto;background-repeat:no-repeat}
+.mod[aria-pressed=true]{border-color:var(--teal);background:#204450;color:var(--ink)}
+@media(max-width:520px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ul.clean{padding-left:18px;margin:6px 0}
+ul.clean li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);color:var(--dim)}
+.scroll{overflow-x:auto}
+.xp{display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:2px 10px;align-items:center;font:400 14px var(--head)}
+.xp div{height:12px;background:linear-gradient(90deg,#2b8d7c,var(--teal))}
+.xp .m{background:linear-gradient(90deg,#a47b22,var(--gold))}
+.xp span:nth-child(3n){text-align:right}
+.note{color:var(--dim);font-size:14px}
+.warn{border-left:3px solid var(--gold);padding:6px 10px;background:#f2c96b14;margin:10px 0}
+@media(max-width:520px){nav{width:100%;justify-content:space-between}nav a{padding:10px 4px;font-size:14px}.logo{padding:8px 0 0}}
+.acc form{display:flex;flex-wrap:wrap;gap:8px}
+.acc input{flex:1 1 200px;max-width:320px}
+.acc input,.acc select{background:#08131a;border:1px solid var(--line);padding:9px 12px;font-size:16px;min-height:44px}
+.acc h3{margin:14px 0 4px}
+.acc td:not(:first-child),.acc th:not(:first-child){text-align:right}
+.err{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#hafen">Kapitänshafen</a>
+<nav><a href="#hafen">Hafen</a><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a></nav></div></header>
+<main id="m"><p class="wrap">Hafen wird geladen …</p></main>
+<footer><div class="wrap">Privates Fanprojekt zu World of Warships. Schiffsbilder, Symbole und deutsche Namen: Wargaming (Stand 13.12.2026). Builds: <a href="https://docs.google.com/document/d/1XfsIIbyORQAxgOE-ao_nVSP8_fpa1igg0t48pXZFIu0/edit" target="_blank" rel="noopener">Captain Builds</a> der WoWs-Discord-Helfer, automatisch aus den Bildern ausgelesen und auf Deutsch zusammengefasst. Spielerwerte: öffentliche Wargaming-Schnittstelle; dein Spielername wird nur an Wargaming gesendet und in diesem Browser gespeichert. Im Zweifel gilt, was das Spiel anzeigt.</div></footer>
+<script src="data.js"></script>
+<script>
+{
+const D=window.D,M=document.getElementById('m');
+if(!D){M.innerHTML='<p class="wrap">Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.</p>';throw new Error('data')}
+const NA={ussr:'UdSSR',germany:'Deutschland',usa:'USA',japan:'Japan',uk:'Großbritannien',france:'Frankreich',italy:'Italien',pan_asia:'Pan-Asien',europe:'Europa',netherlands:'Niederlande',commonwealth:'Commonwealth',pan_america:'Pan-Amerika',spain:'Spanien'};
+const KL={BB:'Schlachtschiff',CA:'Kreuzer',DD:'Zerstörer',CV:'Flugzeugträger',SS:'U-Boot'};
+const RO=['','I','II','III','IV','V','VI','VII','VIII','IX','X','★'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=k=>({DD:'<path d="M0 3h11l8 3.5-8 3.5H0z"/>',CA:'<path d="M0 2h6L4 11H0zM8 2h4l7 4.5-7 4.5H6z"/>',BB:'<path d="M0 2h4L2 11H0zM6 2h4L8 11H4zM12 2l7 4.5-7 4.5h-2z"/>',CV:'<path d="M0 2h13l6 4.5-6 4.5H0zM3 5v3h10V5z" fill-rule="evenodd"/>',SS:'<path d="M0 6.5 5 2h9l5 4.5-5 4.5H5z"/>'}[k]).replace(/^/,'<svg class="cls" viewBox="0 0 19 13" aria-label="'+KL[k]+'">')+'</svg>';
+const S=D.S.map(a=>({id:a[0],n:a[1],e:a[2],t:a[3],k:a[4],na:a[5],p:a[6],b:a[7],f:a[8],c:a[9],x:a[10]}));
+const BY=new Map(S.map(s=>[s.id,s]));
+const cnt={};S.forEach(s=>cnt[s.na]=Math.max(cnt[s.na]||0,s.x+1));
+function sprite(url,i,n){const rows=Math.ceil(n/10);return `background-image:url(${url});background-size:1000% ${rows*100}%;background-position:${(i%10)/9*100}% ${rows>1?Math.floor(i/10)/(rows-1)*100:0}%`}
+const simg=s=>sprite('img/'+s.na+'.webp',s.x,cnt[s.na]);
+const kimg=(k,c)=>sprite('img/skills.webp',D.SK[k][c][6],D.NSK);
+const nMod=Object.keys(D.MX).length+Object.keys(D.UX).length;
+const mimg=i=>sprite('img/mods.webp',i,nMod);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+let fav=load('wows.fav',[]).filter(i=>BY.has(i)),pts=load('wows.pts',{}),F=load('wows.filter2',{na:'',k:'',t:0,q:''}),limit=60;
+const card=s=>`<a class="ship${s.p?' prem':''}" href="#schiff-${s.id}"><i style="${simg(s)}"></i><span><b class="tier">${RO[s.t]}</b>${cls(s.k)}<em>${esc(s.n)}</em></span></a>`;
+const scene='<svg class="bg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#2c4f61"><path d="M0 174l90-34 70 18 110-40 120 42 90-10v24H0z"/><path d="M760 174l80-24 100 8 90-30 170 36v10z"/></g><g stroke="#0c1c26" stroke-width="7" fill="none"><path d="M1040 232V70l110 26M1040 100l60 6M1150 96v40"/><path d="M80 232V112l74 18M154 130v26"/></g><path d="M0 232h1200v68H0z" fill="#10202a"/><path d="M0 232h1200v6H0z" fill="#39525f"/><g stroke="#7fa6b6" stroke-width="2" opacity=".35"><path d="M120 196h90M330 210h150M620 190h70M800 214h120M960 198h80"/></g></svg>';
+
+/* ---------- Spielerkonto ---------- */
+// Die Application-ID ist eine öffentliche Kennung der Seite, kein Passwort.
+const APPID='944162be0d90f8e910f16224417b98ce';
+const SRV={eu:['Europa','https://api.worldofwarships.eu'],na:['Amerika','https://api.worldofwarships.com'],asia:['Asien','https://api.worldofwarships.asia']};
+let acc=load('wows.acc',null),busy=false,accErr='';
+async function api(srv,path,q){
+  const r=await fetch(SRV[srv][1]+'/wows/'+path+'/?'+new URLSearchParams({application_id:APPID,...q}),{signal:AbortSignal.timeout(20000)});
+  const j=await r.json();
+  if(j.status!=='ok')throw new Error('Wargaming meldet: '+j.error.message+'. Bitte später noch einmal versuchen.');
+  return j.data;
+}
+async function fetchAccount(srv,name){
+  const hit=await api(srv,'account/list',{search:name,type:'exact'});
+  if(!hit.length)throw new Error('Diesen Spielernamen gibt es auf dem Server „'+SRV[srv][0]+'“ nicht.');
+  const id=hit[0].account_id;
+  const info=(await api(srv,'account/info',{account_id:id,fields:'hidden_profile'}))[id];
+  const rows=info&&!info.hidden_profile?(await api(srv,'ships/stats',{account_id:id,fields:'ship_id,pvp.battles,pvp.wins,pvp.damage_dealt,pvp.frags,pvp.survived_battles'}))[id]:null;
+  if(!rows)throw new Error('Das Profil ist verborgen. Im Spiel oder auf der Wargaming-Seite auf öffentlich stellen, dann klappt es.');
+  const ships=rows.map(r=>({id:String(r.ship_id),...r.pvp})).filter(r=>r.battles>0&&BY.has(r.id)).sort((a,b)=>b.battles-a.battles);
+  if(!ships.length)throw new Error('Für dieses Konto gibt es noch keine Zufallsgefechte.');
+  // Nachfolger im Forschungsbaum: nur für Forschungsschiffe, höchstens 100 pro Abfrage.
+  const next={},tree=ships.filter(r=>!BY.get(r.id).p).map(r=>r.id);
+  for(let i=0;i<tree.length;i+=100){
+    const d=await api('eu','encyclopedia/ships',{ship_id:tree.slice(i,i+100).join(','),fields:'next_ships'});
+    for(const k in d)next[k]=Object.keys(d[k]?.next_ships||{});
+  }
+  return {srv,name:hit[0].nickname,ships,next};
+}
+const pct=(a,b)=>Math.round(a/b*100);
+const link=s=>`<a href="#schiff-${s.id}">${esc(s.n)}</a>`;
+function advice(a){
+  const out=[],G=new Map();
+  for(const r of a.ships){const s=BY.get(r.id),k=s.na+'|'+s.k,g=G.get(k)||{na:s.na,k:s.k,b:0,w:0,r:[]};g.b+=r.battles;g.w+=r.wins;g.r.push(r);G.set(k,g)}
+  const gs=[...G.values()].sort((x,y)=>y.b-x.b),main=gs[0],label=g=>NA[g.na]+' · '+KL[g.k];
+  out.push(['Dein Schwerpunkt',`${label(main)}: ${main.b} Gefechte, ${pct(main.w,main.b)} % Siege.`]);
+  const better=gs.filter(g=>g!==main&&g.b>=20&&g.w/g.b>main.w/main.b+.05).sort((x,y)=>y.w/y.b-x.w/x.b)[0];
+  if(better)out.push(['Läuft dir noch besser',`${label(better)} mit ${pct(better.w,better.b)} % Siegen in ${better.b} Gefechten.`]);
+  const solid=a.ships.filter(r=>r.battles>=10);
+  const best=[...solid].sort((x,y)=>y.wins/y.battles-x.wins/x.battles)[0];
+  if(best)out.push(['Dein stärkstes Schiff',`${link(BY.get(best.id))}: ${pct(best.wins,best.battles)} % Siege in ${best.battles} Gefechten.`]);
+  const played=new Set(a.ships.map(r=>r.id));
+  const from=main.r.filter(r=>(a.next[r.id]||[]).some(n=>BY.has(n)&&!played.has(n))).sort((x,y)=>BY.get(y.id).t-BY.get(x.id).t||y.battles-x.battles)[0];
+  if(from){const n=a.next[from.id].filter(n=>BY.has(n)&&!played.has(n)).map(n=>link(BY.get(n))+' ('+RO[BY.get(n).t]+')');
+    out.push(['Nächstes Ziel',`${n.join(' oder ')}, nach ${link(BY.get(from.id))} im Forschungsbaum.`])}
+  const weak=solid.filter(r=>r.survived_battles/r.battles<.2).slice(0,3);
+  if(weak.length)out.push(['Vorsichtiger spielen',`Mit ${weak.map(r=>link(BY.get(r.id))+' ('+pct(r.survived_battles,r.battles)+' % überlebt)').join(', ')} gehst du früh unter. Weiter hinten bleiben und Deckung nutzen.`]);
+  return out;
+}
+function accBox(){
+  const srv=acc?.srv||'eu';
+  let h=`<h2>Mein Konto</h2><div class="box acc"><form id="af"><input id="an" placeholder="Spielername" aria-label="Spielername" required minlength="3" maxlength="24" autocomplete="off" value="${esc(acc?.name||'')}">
+  <select id="as" aria-label="Server">${Object.entries(SRV).map(([v,[l]])=>`<option value="${v}"${v===srv?' selected':''}>${l}</option>`).join('')}</select>
+  <button class="chip"${busy?' disabled':''}>${busy?'Lädt …':'Hafen auslesen'}</button>${acc?`<button type="button" class="chip" id="ax"${busy?' disabled':''}>Entfernen</button>`:''}</form>`;
+  if(accErr)h+=`<p class="err" role="alert">${esc(accErr)}</p>`;
+  if(!acc)return h+'<p class="note">Liest deine gespielten Schiffe aus (Zufallsgefechte, Profil muss öffentlich sein). Der Name geht nur an Wargaming und bleibt in diesem Browser.</p></div>';
+  const b=acc.ships.reduce((n,r)=>n+r.battles,0),w=acc.ships.reduce((n,r)=>n+r.wins,0);
+  h+=`<p><strong>${esc(acc.name)}</strong>: ${b} Zufallsgefechte, ${pct(w,b)} % Siege, ${acc.ships.length} gespielte Schiffe.</p>
+  ${advice(acc).map(([t,x])=>`<h3>${t}</h3><p>${x}</p>`).join('')}
+  <h3>Meistgespielt</h3><div class="scroll"><table><tr><th>Schiff</th><th>Gefechte</th><th>Siege</th><th>Überlebt</th><th>Schaden</th></tr>
+  ${acc.ships.slice(0,10).map(r=>`<tr><td>${link(BY.get(r.id))}</td><td>${r.battles}</td><td>${pct(r.wins,r.battles)} %</td><td>${pct(r.survived_battles,r.battles)} %</td><td>${Math.round(r.damage_dealt/r.battles).toLocaleString('de-DE')}</td></tr>`).join('')}</table></div>
+  <p class="note">Empfehlungen aus deinen eigenen Werten, Schiffe unter 10 Gefechten zählen dabei nicht als „stärkstes“.</p></div>`;
+  return h;
+}
+function bindAcc(){
+  document.getElementById('af').onsubmit=async e=>{
+    e.preventDefault();if(busy)return;
+    const name=document.getElementById('an').value.trim(),srv=document.getElementById('as').value;
+    busy=true;accErr='';drawAcc();
+    try{
+      const a=await fetchAccount(srv,name);
+      // Alte Kontoschiffe raus, von Hand gemerkte Schiffe bleiben.
+      const old=new Set(acc?.ships.map(r=>r.id));
+      acc=a;fav=[...new Set([...a.ships.map(r=>r.id),...fav.filter(i=>!old.has(i))])];
+      save('wows.acc',acc);save('wows.fav',fav);
+    }catch(x){accErr=x instanceof TypeError||x instanceof SyntaxError||x.name==='TimeoutError'?'Wargaming ist gerade nicht erreichbar. Bitte später noch einmal versuchen.':x.message}
+    busy=false;
+    if((location.hash||'#hafen')==='#hafen')harbor();
+  };
+  const x=document.getElementById('ax');
+  if(x)x.onclick=()=>{const old=new Set(acc.ships.map(r=>r.id));fav=fav.filter(i=>!old.has(i));acc=null;accErr='';save('wows.acc',null);save('wows.fav',fav);harbor()};
+}
+function drawAcc(){const el=document.getElementById('acc');if(el){el.innerHTML=accBox();bindAcc()}}
+
+/* ---------- Hafen ---------- */
+function harbor(){
+  const f=BY.get(fav[0]);
+  M.innerHTML=`<section class="port">${scene}<div class="wrap"><div class="txt"><h1>Welches Schiff willst du skillen?</h1>
+  <p>Wähle ein Schiff. Du bekommst die Reihenfolge der Kapitänsfähigkeiten, die Verbesserungen und die Spielweise. ${S.length} Schiffe sind im Hafen.</p>
+  ${f?`<p><a class="chip" href="#schiff-${f.id}">${esc(f.n)} öffnen</a></p>`:''}</div>${f?`<div class="big" style="${simg(f)}" role="img" aria-label="${esc(f.n)}"></div>`:''}</div></section>
+  <div class="wrap"><div id="acc"></div><h2>Mein Hafen</h2><div class="ships">${fav.map(i=>card(BY.get(i))).join('')||'<p class="empty">Noch leer. Öffne ein Schiff und tippe auf „In meinen Hafen“.</p>'}</div>
+  <h2>Alle Schiffe</h2><input type="search" id="q" placeholder="Schiff suchen, z. B. Kreml oder Gearing" aria-label="Schiff suchen" value="${esc(F.q)}">
+  <div class="tabs" id="fk"></div><div class="tabs" id="fn"></div><div class="tabs" id="ft"></div><p class="note" id="hits"></p><div class="ships" id="list"></div><p id="more"></p></div>`;
+  const chips=(el,items,key,all)=>{el.innerHTML=[[all.v,all.l],...items].map(([v,l,h])=>`<button class="chip" data-v="${v}" aria-pressed="${String(F[key])===String(v)}">${h||''}${l}</button>`).join('');
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;F[key]=key==='t'?+b.dataset.v:b.dataset.v;limit=60;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));list()}};
+  chips(document.getElementById('fk'),Object.entries(KL).map(([v,l])=>[v,l,cls(v)]),'k',{v:'',l:'Alle Klassen'});
+  chips(document.getElementById('fn'),Object.entries(NA),'na',{v:'',l:'Alle Nationen'});
+  chips(document.getElementById('ft'),RO.slice(1).map((r,i)=>[i+1,r]),'t',{v:0,l:'Alle Stufen'});
+  drawAcc();
+  document.getElementById('q').oninput=e=>{F.q=e.target.value;limit=60;list()};
+  list();
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function list(){
+  save('wows.filter2',F);const q=norm(F.q);
+  const r=S.filter(s=>q?norm(s.n+' '+s.e).includes(q):(!F.k||s.k===F.k)&&(!F.na||s.na===F.na)&&(!F.t||s.t===F.t)).sort((a,b)=>a.t-b.t||a.p-b.p||a.n.localeCompare(b.n));
+  document.getElementById('hits').textContent=r.length+' Schiffe'+(q?' (Suche durchsucht alle Klassen und Nationen)':' · Goldene Namen sind Premium- oder Spezialschiffe');
+  document.getElementById('list').innerHTML=r.slice(0,limit).map(card).join('')||'<p class="empty">Kein Schiff passt. Nimm einen Filter zurück.</p>';
+  const m=document.getElementById('more');m.innerHTML=r.length>limit?`<button class="chip">Weitere ${r.length-limit} anzeigen</button>`:'';
+  m.onclick=()=>{limit+=300;list()};
+}
+
+/* ---------- Schiff ---------- */
+const slotsFor=t=>t<3?1:t<5?2:t<6?3:t<8?4:t<9?5:6;
+let vi=0,selSkill=null,selMod=0,cur=null;
+function shipView(id){
+  const s=BY.get(id);if(!s){location.hash='hafen';return}
+  if(cur!==id){cur=id;vi=0;selSkill=null;selMod=0}
+  const b=D.B[s.b[vi]];
+  const head=`<section class="port">${scene}<div class="wrap"><div class="txt${s.p?' prem':''}"><p><a href="#hafen">Zurück zum Hafen</a></p><h1>${RO[s.t]} ${esc(s.n)}</h1>
+  <p>${cls(s.k)} ${KL[s.k]} · ${NA[s.na]}${s.p?' · Premium / Spezial':' · Forschungsbaum'}${s.e?' · engl. '+esc(s.e):''}</p>
+  <p><button class="chip" id="fav" aria-pressed="${fav.includes(id)}">${fav.includes(id)?'In meinem Hafen':'In meinen Hafen'}</button></p></div><div class="big" style="${simg(s)}" role="img" aria-label="${esc(s.n)}"></div></div></section>`;
+  const bindFav=()=>document.getElementById('fav').onclick=()=>{fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];save('wows.fav',fav);shipView(id)};
+  if(!b){M.innerHTML=head+'<div class="wrap"><h2>Noch kein Build</h2><p>Für dieses Schiff steht in der Quelle kein passender Build. Schau bei den <a href="#faehigkeiten">Fähigkeiten</a>, was in deiner Klasse am häufigsten gewählt wird.</p></div>';bindFav();return}
+  const p=Math.min(pts[id]??0,21),SK=D.SK[s.k];
+  let sum=0,next=null;const state={};
+  b.s.forEach((c,i)=>{sum+=SK[c][0];const got=sum<=p&&!next;if(!got&&!next)next=c;state[c]={n:i+1,cost:SK[c][0],sum,cls:got?'got':next===c?'next':''}});
+  const have=b.s.filter(c=>state[c].cls==='got').reduce((a,c)=>a+state[c].cost,0);
+  const sel=selSkill&&SK[selSkill]?selSkill:(next||b.s[0]);
+  const ncol=s.k==='SS'?5:6;
+  const cells=[];for(let r=1;r<=4;r++)for(let c=0;c<ncol;c++){const code=Object.keys(SK).find(x=>SK[x][0]===r&&SK[x][1]===c);
+    if(!code){cells.push('<span></span>');continue}const st=state[code];
+    cells.push(`<button class="sk${st?' on '+st.cls:''}${code===sel?' sel':''}" data-s="${code}" title="${esc(SK[code][2])}" aria-label="${esc(SK[code][2])}${st?', Nummer '+st.n:''}"><i style="${kimg(s.k,code)}"></i>${st?`<b>${st.n}</b>`:''}</button>`)}
+  const names=a=>a.map(c=>SK[c]?SK[c][2]:c).join(' + ');
+  const slots=slotsFor(s.t);
+  const mods=b.m.map(code=>{const slot=D.MOD[code][1];if(code!=='UU')return{code,slot};
+      const at=b.m.indexOf('UU')+1;return s.t===10&&!s.p?{code,slot:at}:{code:at===5?'CON':'MBM3',slot:at}}).map((m,i)=>({...m,slot:m.slot||i+1})).filter(m=>m.slot<=slots);
+  if(selMod>=mods.length)selMod=0;
+  const modIcon=m=>m.code==='UU'?D.UX[s.b[vi]]:D.MX[m.code];
+  const sm=mods[selMod];
+  let modInfo='<p class="note">Für diese Stufe sind keine Verbesserungen hinterlegt.</p>';
+  if(sm){const d=D.MOD[sm.code],alt=D.ERS[sm.code];
+    modInfo=`<h3>Platz ${sm.slot}: ${esc(d[0])}</h3><p>${esc(d[3])}</p><p class="note">Kosten: ${esc(d[2])}${alt?`. Ohne Kohle: ${esc(D.MOD[alt][0])}`:(sm.code==='ENG'?'. Ohne Kohle: Engine Room Protection':sm.code==='HYD'?'. Ohne Kohle: Damage Control System Modification 1':'')}</p>`}
+  const variants=s.b.length>1?`<div class="tabs">${s.b.map((q,i)=>`<button class="chip" data-v="${i}" aria-pressed="${i===vi}">${esc([D.B[q].g,D.B[q].l].filter(Boolean).join(': ')||'Build '+(i+1))}</button>`).join('')}</div>`:'';
+  const notes=[];
+  if(s.f)notes.push('Für dieses Schiff gibt es keinen eigenen Build. Gezeigt wird der Build der passenden Linie, nimm ihn als Ausgangspunkt.');
+  if(s.c)notes.push(`Baugleich oder sehr ähnlich zu ${esc(s.c)}, deshalb derselbe Build.`);
+  if(s.k==='CA'&&b.s.includes('AR')&&b.s.includes('SI')&&s.t<8)notes.push('Levelst du einen Kreuzerkapitän von unten hoch, nimm Adrenalinrausch schon als dritte Fähigkeit.');
+  if(s.k==='BB'&&s.t<8&&b.s.includes('IRPR'))notes.push('Auf niedrigen Stufen kommst du selten an 2 Millionen potenziellen Schaden. Nimm statt „Verbesserte Bereitschaft der Reparaturmannschaft“ lieber „Grundlagen der Überlebensfähigkeit“.');
+  if(s.t<10&&b.s.length)notes.push('Halte dich vor allem bei den ersten fünf Fähigkeiten an die Reihenfolge.');
+  M.innerHTML=head+`<div class="wrap">${variants}<p>${esc(b.d||'Für diesen Build gibt es in der Quelle keine Beschreibung der Spielweise.')}</p>${notes.map(n=>`<div class="warn">${n}</div>`).join('')}
+  <div class="cols"><section><h2>Kapitän</h2><div class="box hl">
+  <div class="pts"><label for="pn">Deine Kapitänspunkte</label><button id="less" aria-label="Ein Punkt weniger">−</button><output id="pn">${p}</output><button id="more" aria-label="Ein Punkt mehr">+</button></div>
+  <div class="bar" id="bar">${Array.from({length:21},(_,i)=>`<button class="${i<p?'f':''}" data-p="${i+1}" aria-label="${i+1} Punkte"></button>`).join('')}</div>
+  <p>${next?`Als Nächstes: <strong>${esc(SK[next][2])}</strong> (${SK[next][0]} Punkt${SK[next][0]>1?'e':''}, ab ${state[next].sum} Punkten). ${have<p?`Frei: ${p-have}.`:''}`:'<strong>Build ist komplett.</strong>'}</p>
+  <div class="grid" id="grid" style="grid-template-columns:repeat(${ncol},minmax(0,1fr))">${cells.join('')}</div>
+  <div class="info" aria-live="polite"><h3>${esc(SK[sel][2])} <span class="note">${SK[sel][0]} Punkt${SK[sel][0]>1?'e':''} · engl. ${esc(SK[sel][3])}</span></h3>${SK[sel][5]?`<p>${esc(SK[sel][5])}</p>`:''}${SK[sel][4].length?`<ul>${SK[sel][4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div></section>
+  <section><h2>Reihenfolge</h2><ol class="path">${b.s.map(c=>`<li class="${state[c].cls}"><b>${state[c].n}</b><i style="${kimg(s.k,c)}"></i><div><strong>${esc(SK[c][2])}</strong><small>${esc(SK[c][4][0]||SK[c][5])}</small></div><span class="cost">+${state[c].cost}<br>= ${state[c].sum}</span></li>`).join('')}</ol></section></div>
+  <h2>Verbesserungen</h2><p class="note">Stufe ${RO[s.t]} hat ${slots} ${slots>1?'Plätze':'Platz'}. Antippen für die Erklärung.</p>
+  <div class="mods" id="mods">${mods.map((m,i)=>`<button class="mod" data-m="${i}" aria-pressed="${i===selMod}" aria-label="${esc(D.MOD[m.code][0])}"><i style="${mimg(modIcon(m))}"></i>Platz ${m.slot}</button>`).join('')}</div>
+  <div class="box info">${modInfo}</div>
+  ${b.w.length?`<h2>Wenn du etwas anders willst</h2><ul class="clean">${b.w.map(w=>`<li>Statt <strong>${esc(names(w[0]))}</strong> lieber <strong>${esc(names(w[1]))}</strong>: ${esc(w[2])}</li>`).join('')}</ul>`:''}
+  ${b.c.length?`<h2>Passende Kapitäne</h2><ul class="clean">${b.c.map(c=>`<li><strong>${esc(c[0])}</strong>${c[1]&&SK[c[1]]?`: verstärkte Fähigkeit „${esc(SK[c[1]][2])}“`:c[2]?': '+esc(c[2]):''}</li>`).join('')}</ul><p class="note">Ein normaler Kapitän reicht völlig. Sonderkapitäne sind ein Bonus.</p>`:''}</div>`;
+  const set=v=>{pts[id]=Math.max(0,Math.min(21,v));save('wows.pts',pts);selSkill=null;keep(()=>shipView(id))};
+  document.getElementById('less').onclick=()=>set(p-1);
+  document.getElementById('more').onclick=()=>set(p+1);
+  document.getElementById('bar').onclick=e=>{const t=e.target.dataset.p;if(t)set(+t===p?+t-1:+t)};
+  document.getElementById('grid').onclick=e=>{const t=e.target.closest('[data-s]');if(t){selSkill=t.dataset.s;keep(()=>shipView(id))}};
+  const md=document.getElementById('mods');md.onclick=e=>{const t=e.target.closest('[data-m]');if(t){selMod=+t.dataset.m;keep(()=>shipView(id))}};
+  M.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{vi=+x.dataset.v;selSkill=null;selMod=0;keep(()=>shipView(id))});
+  bindFav();
+}
+function keep(fn){const y=scrollY,a=document.activeElement,key=a&&(a.id?'#'+a.id:['s','m','v','p'].map(k=>a.dataset&&a.dataset[k]!==undefined?`[data-${k}="${a.dataset[k]}"]`:'').join(''));fn();scrollTo(0,y);if(key)M.querySelector(key)?.focus({preventScroll:true})}
+
+/* ---------- Fähigkeiten ---------- */
+let ek='BB',es=null;
+function skills(){
+  const SK=D.SK[ek],ncol=ek==='SS'?5:6,builds=D.B.filter(b=>b.k===ek);
+  const share=c=>Math.round(builds.filter(b=>b.s.includes(c)).length/builds.length*100);
+  const order=Object.keys(SK).sort((a,b)=>share(b)-share(a));
+  const sel=es&&SK[es]?es:order[0];
+  const cells=[];for(let r=1;r<=4;r++)for(let c=0;c<ncol;c++){const code=Object.keys(SK).find(x=>SK[x][0]===r&&SK[x][1]===c);
+    cells.push(code?`<button class="sk on${code===sel?' sel':''}" data-s="${code}" title="${esc(SK[code][2])}" aria-label="${esc(SK[code][2])}"><i style="${kimg(ek,code)}"></i></button>`:'<span></span>')}
+  M.innerHTML=`<div class="wrap"><h2>Fähigkeiten</h2><p>Jede Klasse hat ihren eigenen Fähigkeitenbaum. Die Zeilen kosten 1, 2, 3 und 4 Punkte, höchstens 21 Punkte gehen.</p>
+  <div class="tabs" id="ek">${Object.entries(KL).map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===ek}">${cls(v)}${l}</button>`).join('')}</div>
+  <div class="cols"><div class="box hl"><div class="grid" id="grid" style="grid-template-columns:repeat(${ncol},minmax(0,1fr))">${cells.join('')}</div>
+  <div class="info" aria-live="polite"><h3>${esc(SK[sel][2])} <span class="note">${SK[sel][0]} P. · engl. ${esc(SK[sel][3])}</span></h3>${SK[sel][5]?`<p>${esc(SK[sel][5])}</p>`:''}<ul>${SK[sel][4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">In ${share(sel)} % der ${builds.length} Builds dieser Klasse.</p></div></div>
+  <div><h3>Wie oft wird was genommen?</h3><ol class="path" id="pop">${order.map(c=>`<li data-s="${c}" style="cursor:pointer"><b>${SK[c][0]}</b><i style="${kimg(ek,c)}"></i><div><strong>${esc(SK[c][2])}</strong><div style="height:6px;background:var(--teal);width:${share(c)}%"></div></div><span class="cost">${share(c)} %</span></li>`).join('')}</ol></div></div></div>`;
+  document.getElementById('ek').onclick=e=>{const t=e.target.closest('[data-v]');if(t){ek=t.dataset.v;es=null;keep(skills)}};
+  const pick=e=>{const t=e.target.closest('[data-s]');if(t){es=t.dataset.s;keep(skills)}};
+  document.getElementById('grid').onclick=pick;document.getElementById('pop').onclick=pick;
+}
+
+/* ---------- Module ---------- */
+function modules(){
+  const by={};Object.entries(D.MOD).forEach(([c,m])=>{if(c!=='UU')(by[m[1]]=by[m[1]]||[]).push([c,m])});
+  const tiers=['ab Stufe I','ab Stufe III','ab Stufe V','ab Stufe VI','ab Stufe VIII','ab Stufe IX'];
+  M.innerHTML=`<div class="wrap"><h2>Module (Verbesserungen)</h2><p>Höhere Stufen haben mehr Plätze. Pro Platz passt eine Verbesserung. Ausbauen und behalten kostet 25 Dublonen, verkaufen bringt den halben Preis zurück.</p>
+  <div class="warn">Faustregel für Kanonenschiffe: Platz 1 Main Armaments, Platz 3 Aiming Systems, Platz 5 Concealment. Platz 2 und 4 richten sich nach dem Schiff.</div>
+  ${[1,2,3,4,5,6].map(n=>`<h2>Platz ${n} <span class="note">${tiers[n-1]}</span></h2><div class="scroll"><table>${by[n].map(([c,m])=>`<tr><td style="width:56px"><div style="width:48px;aspect-ratio:1;${mimg(D.MX[c])}"></div></td><td><strong>${esc(m[0])}</strong><br>${esc(m[3])}<br><span class="note">${esc(m[2])}</span></td></tr>`).join('')}</table></div>`).join('')}
+  <h2>Spezialverbesserungen</h2><p>Die roten Stern-Module gibt es nur für bestimmte Schiffe der Stufe X. Sie kosten 19.200 Forschungspunkte im Forschungsbüro. Bei den Builds mit „Spezialverbesserung“ sind sie gezeigt.</p></div>`;
+}
+
+/* ---------- Leveln ---------- */
+function level(){
+  const XP=[1500,4000,8000,14000,23000,37000,58000,88000,129000,183000,252000,339000,447000,579000,738000,927000,1149000,1408000,1708000,2208000,2908000];
+  const f=n=>n.toLocaleString('de-DE');
+  M.innerHTML=`<div class="wrap"><div class="cols"><section><h2>Kapitän hochleveln</h2><p>Die Ziele sind 10 und 14 Punkte. Die letzten 7 Punkte kosten rund viermal so viel wie alles davor.</p>
+  <div class="xp">${XP.map((x,i)=>`<span>${i+1} P.</span><div class="${[9,13,20].includes(i)?'m':''}" style="width:${Math.max(1,x/XP[20]*100)}%"></div><span>${f(x)}</span>`).join('')}</div></section>
+  <section><h2>Schiffe und Kapitäne wechseln</h2><ul class="clean">
+  <li><strong>Premiumschiffe sind Trainingsschiffe.</strong> Jeder Kapitän derselben Nation fährt dort ohne Umschulung mit vollen Fähigkeiten.</li>
+  <li><strong>Umschulen im Forschungsbaum:</strong> erspielen (kostenlos), mit Elite-Kapitäns-EP (10 Punkte: 12.500, 14: 37.500, 21: 300.000) oder sofort für 500 Dublonen.</li>
+  <li><strong>Während der Umschulung</strong> wirken die Fähigkeiten auf dem neuen Schiff nicht. Fahr solange ein Premiumschiff, die EP zählen für die Umschulung.</li>
+  <li><strong>Fähigkeiten zurücksetzen:</strong> 25 Dublonen oder 10.000 Elite-Kapitäns-EP je Punkt.</li>
+  <li><strong>Ein Kapitän je Nation und Klasse</strong> ist besser als viele halbe.</li></ul>
+  <h2>Mehr EP holen</h2><ul class="clean"><li>Schaden zählt anteilig an den Leben des Ziels. Auch Caps, Verteidigen und Aufklären bringen EP.</li><li>Ein Sieg gibt 50 % mehr Basis-EP.</li><li>Seltene Booster für Schiffe aufheben, die viele EP brauchen.</li><li>Freie EP sparen. Elite-EP nicht für Dublonen umwandeln.</li><li>Aus den täglichen Containern Kohle wählen.</li></ul>
+  <div class="scroll"><table><tr><th>Booster</th><th>Schiffs-EP</th><th>Kapitäns-EP</th><th>Freie EP</th><th>Kredite</th></tr><tr><td>Gewöhnlich</td><td>+100 %</td><td>+100 %</td><td>+300 %</td><td>+20 %</td></tr><tr><td>Ungewöhnlich</td><td>+200 %</td><td>+200 %</td><td>+600 %</td><td>+40 %</td></tr><tr><td>Selten</td><td>+800 %</td><td>+800 %</td><td>+2400 %</td><td>+160 %</td></tr></table></div></section></div>
+  <h2>Grundregeln im Gefecht</h2><div class="cols"><ul class="clean"><li><strong>Nie die volle Breitseite zeigen.</strong> Schräg zum Gegner stehen, auch wenn ein Turm dann schweigt.</li><li><strong>AP</strong> auf die Wasserlinie bei Breitseiten, <strong>HE</strong> auf Aufbauten bei angewinkelten Schiffen und auf Zerstörer.</li><li><strong>Schlachtschiffe löschen nicht jeden Brand.</strong> Auf zwei Brände oder eine Flutung warten.</li></ul>
+  <ul class="clean"><li><strong>Taste H</strong> zeigt, ab wann du entdeckt wirst.</li><li><strong>Minikarte</strong> mit + groß stellen und oft hinsehen.</li><li>Alle 30 Sekunden Kurs oder Tempo ändern, gegen Torpedos.</li></ul></div>
+  <p class="note">Quellen: <a href="https://wiki.worldofwarships.com/Ship:Commander" target="_blank" rel="noopener">Wiki: Commander</a>, <a href="https://wiki.worldofwarships.com/Ship:Economic_Bonuses" target="_blank" rel="noopener">Wiki: Boni</a>, <a href="https://wiki.worldofwarships.com/Ship:Upgrades" target="_blank" rel="noopener">Wiki: Verbesserungen</a>, <a href="https://docs.google.com/document/d/1O147p3xARi2z9Cj765Ru2itRViwu7jE5s_1079Mtmt4/edit" target="_blank" rel="noopener">New Player Guide</a></p></div>`;
+}
+
+let last='';
+function route(){
+  const h=location.hash.slice(1)||'hafen';
+  const m=h.match(/^schiff-(\d+)$/);
+  if(m)shipView(m[1]);else if(h==='faehigkeiten')skills();else if(h==='module')modules();else if(h==='leveln')level();else harbor();
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(m?'hafen':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(last!==h)scrollTo(0,0);last=h;
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
