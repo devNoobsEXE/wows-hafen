@@ -108,7 +108,21 @@ th{font-family:var(--head);color:var(--dim)}
 .xp span:nth-child(3n){text-align:right}
 .note{color:var(--dim);font-size:14px}
 .warn{border-left:3px solid var(--gold);padding:6px 10px;background:#f2c96b14;margin:10px 0}
-@media(max-width:520px){nav{width:100%;justify-content:space-between}nav a{padding:10px 4px;font-size:14px}.logo{padding:8px 0 0}}
+nav{gap:4px 22px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;border-left:1px solid var(--line);padding-left:10px}
+.grp>span{font:400 12px var(--head);color:var(--gold);margin-right:4px}
+.slim .wrap{padding-block:18px}
+.slim h1{font-size:clamp(24px,4vw,34px)}
+@media(max-width:700px){
+  header{position:static}
+  nav{width:100%;flex-direction:column;gap:0}
+  .grp{border:0;padding:0;flex-wrap:nowrap;justify-content:space-between}
+  .grp>span{width:52px;flex:none;margin:0}
+  .grp a{padding:9px 3px;font-size:13px;flex:1;text-align:center}
+  .logo{padding:8px 0 0}
+  .tabs.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
+  .tabs.row .chip{flex:none}
+}
 .acc form{display:flex;flex-wrap:wrap;gap:8px}
 .acc input{flex:1 1 200px;max-width:320px}
 .acc input,.acc select{background:#08131a;border:1px solid var(--line);padding:9px 12px;font-size:16px;min-height:44px}
@@ -120,9 +134,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--dim);fon
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#hafen">Kapitänshafen</a>
-<nav><a href="#hafen">Hafen</a><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a></nav></div></header>
+<nav aria-label="Hauptmenü">
+<div class="grp"><span>Eigenes</span><a href="#hafen">Hafen</a><a href="#meinhafen">Mein Hafen</a><a href="#konto">Spielerinfos</a></div>
+<div class="grp"><span>Guide</span><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a><a href="#quellen">Quellen</a></div></nav></div></header>
 <main id="m"><p class="wrap">Hafen wird geladen …</p></main>
-<footer><div class="wrap">Privates Fanprojekt zu World of Warships. Schiffsbilder, Symbole und deutsche Namen: Wargaming (Stand 13.12.2026). Builds: <a href="https://docs.google.com/document/d/1XfsIIbyORQAxgOE-ao_nVSP8_fpa1igg0t48pXZFIu0/edit" target="_blank" rel="noopener">Captain Builds</a> der WoWs-Discord-Helfer, automatisch aus den Bildern ausgelesen und auf Deutsch zusammengefasst. Spielerwerte: öffentliche Wargaming-Schnittstelle; dein Spielername wird nur an Wargaming gesendet und in diesem Browser gespeichert. Im Zweifel gilt, was das Spiel anzeigt.</div></footer>
+<footer><div class="wrap">Privates Fanprojekt zu World of Warships. Zuletzt überarbeitet am 13.12.2026. Schiffsbilder, Symbole und Namen: Wargaming. <a href="#quellen">Quellen und Stand</a></div></footer>
 <script src="data.js"></script>
 <script>
 {
@@ -198,7 +214,7 @@ function advice(a){
 }
 function accBox(){
   const srv=acc?.srv||'eu';
-  let h=`<h2>Mein Konto</h2><div class="box acc"><form id="af"><input id="an" placeholder="Spielername" aria-label="Spielername" required minlength="3" maxlength="24" autocomplete="off" value="${esc(acc?.name||'')}">
+  let h=`<div class="box acc hl"><form id="af"><input id="an" placeholder="Spielername" aria-label="Spielername" required minlength="3" maxlength="24" autocomplete="off" value="${esc(acc?.name||'')}">
   <select id="as" aria-label="Server">${Object.entries(SRV).map(([v,[l]])=>`<option value="${v}"${v===srv?' selected':''}>${l}</option>`).join('')}</select>
   <button class="chip"${busy?' disabled':''}>${busy?'Lädt …':'Hafen auslesen'}</button>${acc?`<button type="button" class="chip" id="ax"${busy?' disabled':''}>Entfernen</button>`:''}</form>`;
   if(accErr)h+=`<p class="err" role="alert">${esc(accErr)}</p>`;
@@ -206,6 +222,7 @@ function accBox(){
   const b=acc.ships.reduce((n,r)=>n+r.battles,0),w=acc.ships.reduce((n,r)=>n+r.wins,0);
   h+=`<p><strong>${esc(acc.name)}</strong>: ${b} Zufallsgefechte, ${pct(w,b)} % Siege, ${acc.ships.length} gespielte Schiffe.</p>
   ${advice(acc).map(([t,x])=>`<h3>${t}</h3><p>${x}</p>`).join('')}
+  <p><a class="chip" href="#meinhafen">Deine Schiffe in „Mein Hafen“ ansehen</a></p>
   <h3>Meistgespielt</h3><div class="scroll"><table><tr><th>Schiff</th><th>Gefechte</th><th>Siege</th><th>Überlebt</th><th>Schaden</th></tr>
   ${acc.ships.slice(0,10).map(r=>`<tr><td>${link(BY.get(r.id))}</td><td>${r.battles}</td><td>${pct(r.wins,r.battles)} %</td><td>${pct(r.survived_battles,r.battles)} %</td><td>${Math.round(r.damage_dealt/r.battles).toLocaleString('de-DE')}</td></tr>`).join('')}</table></div>
   <p class="note">Empfehlungen aus deinen eigenen Werten, Schiffe unter 10 Gefechten zählen dabei nicht als „stärkstes“.</p></div>`;
@@ -224,28 +241,24 @@ function bindAcc(){
       save('wows.acc',acc);save('wows.fav',fav);
     }catch(x){accErr=x instanceof TypeError||x instanceof SyntaxError||x.name==='TimeoutError'?'Wargaming ist gerade nicht erreichbar. Bitte später noch einmal versuchen.':x.message}
     busy=false;
-    if((location.hash||'#hafen')==='#hafen')harbor();
+    if(location.hash==='#konto')konto();
   };
   const x=document.getElementById('ax');
-  if(x)x.onclick=()=>{const old=new Set(acc.ships.map(r=>r.id));fav=fav.filter(i=>!old.has(i));acc=null;accErr='';save('wows.acc',null);save('wows.fav',fav);harbor()};
+  if(x)x.onclick=()=>{const old=new Set(acc.ships.map(r=>r.id));fav=fav.filter(i=>!old.has(i));acc=null;accErr='';save('wows.acc',null);save('wows.fav',fav);konto()};
 }
 function drawAcc(){const el=document.getElementById('acc');if(el){el.innerHTML=accBox();bindAcc()}}
 
 /* ---------- Hafen ---------- */
 function harbor(){
-  const f=BY.get(fav[0]);
-  M.innerHTML=`<section class="port">${scene}<div class="wrap"><div class="txt"><h1>Welches Schiff willst du skillen?</h1>
-  <p>Wähle ein Schiff. Du bekommst die Reihenfolge der Kapitänsfähigkeiten, die Verbesserungen und die Spielweise. ${S.length} Schiffe sind im Hafen.</p>
-  ${f?`<p><a class="chip" href="#schiff-${f.id}">${esc(f.n)} öffnen</a></p>`:''}</div>${f?`<div class="big" style="${simg(f)}" role="img" aria-label="${esc(f.n)}"></div>`:''}</div></section>
-  <div class="wrap"><div id="acc"></div><h2>Mein Hafen</h2><div class="ships">${fav.map(i=>card(BY.get(i))).join('')||'<p class="empty">Noch leer. Öffne ein Schiff und tippe auf „In meinen Hafen“.</p>'}</div>
-  <h2>Alle Schiffe</h2><input type="search" id="q" placeholder="Schiff suchen, z. B. Kreml oder Gearing" aria-label="Schiff suchen" value="${esc(F.q)}">
-  <div class="tabs" id="fk"></div><div class="tabs" id="fn"></div><div class="tabs" id="ft"></div><p class="note" id="hits"></p><div class="ships" id="list"></div><p id="more"></p></div>`;
+  // Kopf bewusst niedrig: die Schiffe sollen ohne Scrollen beginnen.
+  M.innerHTML=`<section class="port slim">${scene}<div class="wrap"><div class="txt"><h1>Welches Schiff willst du skillen?</h1></div></div></section>
+  <div class="wrap"><p><input type="search" id="q" placeholder="Schiff suchen, z. B. Kreml oder Gearing" aria-label="Schiff suchen" value="${esc(F.q)}"></p>
+  <div class="tabs row" id="fk"></div><div class="tabs row" id="fn"></div><div class="tabs row" id="ft"></div><p class="note" id="hits"></p><div class="ships" id="list"></div><p id="more"></p></div>`;
   const chips=(el,items,key,all)=>{el.innerHTML=[[all.v,all.l],...items].map(([v,l,h])=>`<button class="chip" data-v="${v}" aria-pressed="${String(F[key])===String(v)}">${h||''}${l}</button>`).join('');
     el.onclick=e=>{const b=e.target.closest('button');if(!b)return;F[key]=key==='t'?+b.dataset.v:b.dataset.v;limit=60;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));list()}};
   chips(document.getElementById('fk'),Object.entries(KL).map(([v,l])=>[v,l,cls(v)]),'k',{v:'',l:'Alle Klassen'});
   chips(document.getElementById('fn'),Object.entries(NA),'na',{v:'',l:'Alle Nationen'});
   chips(document.getElementById('ft'),RO.slice(1).map((r,i)=>[i+1,r]),'t',{v:0,l:'Alle Stufen'});
-  drawAcc();
   document.getElementById('q').oninput=e=>{F.q=e.target.value;limit=60;list()};
   list();
 }
@@ -257,6 +270,29 @@ function list(){
   document.getElementById('list').innerHTML=r.slice(0,limit).map(card).join('')||'<p class="empty">Kein Schiff passt. Nimm einen Filter zurück.</p>';
   const m=document.getElementById('more');m.innerHTML=r.length>limit?`<button class="chip">Weitere ${r.length-limit} anzeigen</button>`:'';
   m.onclick=()=>{limit+=300;list()};
+}
+
+/* ---------- Mein Hafen, Spielerinfos ---------- */
+function myHarbor(){
+  M.innerHTML=`<div class="wrap"><h2>Mein Hafen</h2>${fav.length?`<p class="note">${fav.length} Schiffe${acc?', gespielt von '+esc(acc.name)+' und von dir gemerkte':''}.</p>`:''}
+  <div class="ships">${fav.map(i=>card(BY.get(i))).join('')||'<p class="empty">Noch leer. Lies unter <a href="#konto">Spielerinfos</a> deine Schiffe aus oder öffne im <a href="#hafen">Hafen</a> ein Schiff und tippe auf „In meinen Hafen“.</p>'}</div></div>`;
+}
+function konto(){
+  M.innerHTML=`<div class="wrap"><h2>Spielerinfos</h2><div id="acc"></div></div>`;
+  drawAcc();
+}
+
+/* ---------- Quellen ---------- */
+function sources(){
+  const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  M.innerHTML=`<div class="wrap"><h2>Quellen und Stand</h2><p><strong>Zuletzt überarbeitet: 13.12.2026.</strong> Die Seite aktualisiert Builds und Schiffsdaten nicht von selbst. Nur deine Spielerwerte sind beim Auslesen aktuell.</p>
+  <h3>Builds</h3><ul class="clean"><li>${a('https://docs.google.com/document/d/1XfsIIbyORQAxgOE-ao_nVSP8_fpa1igg0t48pXZFIu0/edit','Captain Builds')} der Gameplay-Helfer im World-of-Warships-Discord (Stand November 2026). Alle Fähigkeiten, Reihenfolgen und Module der Schiffe kommen aus diesem einen Dokument. Sie wurden automatisch aus den Bildern ausgelesen und auf Deutsch zusammengefasst, nur stichprobenweise gegengeprüft.</li>
+  <li>Andere Build-Seiten, die wir fanden, spiegeln überwiegend dasselbe Dokument und sind deshalb nicht eingearbeitet.</li></ul>
+  <h3>Schiffe, Namen, Bilder, Spielerwerte</h3><ul class="clean"><li>Wargaming: Schiffsenzyklopädie und öffentliche Schnittstelle (${a('https://developers.wargaming.net/','developers.wargaming.net')}).</li></ul>
+  <h3>Erklärungen und Grundlagen</h3><ul class="clean"><li>Offizielles Wiki: ${a('https://wiki.worldofwarships.com/Ship:List_of_Commander_Skills','Fähigkeiten')}, ${a('https://wiki.worldofwarships.com/Ship:Upgrades','Verbesserungen')}, ${a('https://wiki.worldofwarships.com/Ship:Commander','Kapitäne')}.</li>
+  <li>${a('https://docs.google.com/document/d/1O147p3xARi2z9Cj765Ru2itRViwu7jE5s_1079Mtmt4/edit','New Player Guide')} von Black_Falcon120.</li></ul>
+  <h2>Was kommt im Spiel?</h2><ul class="clean"><li>${a('https://worldofwarships.eu/de/news/general-news/roadmap-2026-part-2/','Roadmap 2026, Teil 2')} (September 2026, mit Ausblick auf 2027)</li>
+  <li>${a('https://worldofwarships.eu/de/news/general-news/roadmap-2026/','Roadmap 2026, Teil 1')}</li><li>${a('https://blog.worldofwarships.com/','Entwickler-Blog')} (Englisch)</li></ul></div>`;
 }
 
 /* ---------- Schiff ---------- */
@@ -373,7 +409,7 @@ let last='';
 function route(){
   const h=location.hash.slice(1)||'hafen';
   const m=h.match(/^schiff-(\d+)$/);
-  if(m)shipView(m[1]);else if(h==='faehigkeiten')skills();else if(h==='module')modules();else if(h==='leveln')level();else harbor();
+  if(m)shipView(m[1]);else if(h==='faehigkeiten')skills();else if(h==='module')modules();else if(h==='leveln')level();else if(h==='meinhafen')myHarbor();else if(h==='konto')konto();else if(h==='quellen')sources();else harbor();
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(m?'hafen':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(last!==h)scrollTo(0,0);last=h;
 }
