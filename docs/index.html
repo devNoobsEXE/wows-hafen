@@ -119,7 +119,7 @@ nav{gap:4px 22px}
   .grp{flex-wrap:nowrap;justify-content:space-between}
   .grp+.grp{border:0;border-top:1px solid var(--line);padding:0}
   
-  .grp a{padding:9px 3px;font-size:13px;flex:1;text-align:center}
+  .grp a{padding:9px 2px;font-size:13px;flex:1 0 auto;text-align:center}
   .logo{padding:8px 0 0}
   .tabs.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
   .tabs.row .chip{flex:none}
@@ -136,8 +136,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--dim);fon
 <body>
 <header><div class="wrap"><a class="logo" href="#hafen">Kapitänshafen</a>
 <nav aria-label="Hauptmenü">
-<div class="grp"><a href="#hafen">Hafen</a><a href="#meinhafen">Mein Hafen</a><a href="#konto">Spielerinfos</a></div>
-<div class="grp"><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a><a href="#quellen">Quellen</a></div></nav></div></header>
+<div class="grp"><a href="#hafen">Hafen</a><a href="#faehigkeiten">Fähigkeiten</a><a href="#module">Module</a><a href="#leveln">Leveln</a><a href="#quellen">Quellen</a></div>
+<div class="grp"><a href="#meinhafen">Mein Hafen</a><a href="#konto">Spielerinfos</a></div></nav></div></header>
 <main id="m"><p class="wrap">Hafen wird geladen …</p></main>
 <footer><div class="wrap">Privates Fanprojekt zu World of Warships. Zuletzt überarbeitet am 13.12.2026. Schiffsbilder, Symbole und Namen: Wargaming. <a href="#quellen">Quellen und Stand</a></div></footer>
 <script src="data.js"></script>
@@ -242,7 +242,7 @@ function bindAcc(){
       save('wows.acc',acc);save('wows.fav',fav);
     }catch(x){accErr=x instanceof TypeError||x instanceof SyntaxError||x.name==='TimeoutError'?'Wargaming ist gerade nicht erreichbar. Bitte später noch einmal versuchen.':x.message}
     busy=false;
-    if(location.hash==='#konto')konto();
+    if(location.hash==='#konto')konto();else if(location.hash==='#meinhafen')myHarbor();
   };
   const x=document.getElementById('ax');
   if(x)x.onclick=()=>{const old=new Set(acc.ships.map(r=>r.id));fav=fav.filter(i=>!old.has(i));acc=null;accErr='';save('wows.acc',null);save('wows.fav',fav);konto()};
@@ -275,8 +275,9 @@ function list(){
 
 /* ---------- Mein Hafen, Spielerinfos ---------- */
 function myHarbor(){
-  M.innerHTML=`<div class="wrap"><h2>Mein Hafen</h2>${fav.length?`<p class="note">${fav.length} Schiffe${acc?', gespielt von '+esc(acc.name)+' und von dir gemerkte':''}.</p>`:''}
-  <div class="ships">${fav.map(i=>card(BY.get(i))).join('')||'<p class="empty">Noch leer. Lies unter <a href="#konto">Spielerinfos</a> deine Schiffe aus oder öffne im <a href="#hafen">Hafen</a> ein Schiff und tippe auf „In meinen Hafen“.</p>'}</div></div>`;
+  M.innerHTML=`<div class="wrap"><h2>Mein Hafen</h2>${acc?'':'<div id="acc"></div>'}${fav.length?`<p class="note">${fav.length} Schiffe${acc?', gespielt von '+esc(acc.name)+' und von dir gemerkte':''}.</p>`:''}
+  <div class="ships">${fav.map(i=>card(BY.get(i))).join('')||'<p class="empty">Noch leer. Gib oben deinen Spielernamen ein oder öffne im <a href="#hafen">Hafen</a> ein Schiff und tippe auf „In meinen Hafen“.</p>'}</div></div>`;
+  drawAcc();
 }
 function konto(){
   M.innerHTML=`<div class="wrap"><h2>Spielerinfos</h2><div id="acc"></div></div>`;
